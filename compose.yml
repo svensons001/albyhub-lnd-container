@@ -1,0 +1,28 @@
+services:
+  albyhub-lnd:
+    image: ghcr.io/getalby/hub:latest
+    container_name: albyhub-lnd
+    restart: unless-stopped
+    stop_grace_period: 300s
+    ports:
+      - "${ALBYHUB_BIND_ADDRESS:-127.0.0.1}:${ALBYHUB_PORT:-8084}:8080"
+    env_file:
+      - .env
+    environment:
+      WORK_DIR: /data/albyhub
+      NETWORK: bitcoin
+      LN_BACKEND_TYPE: LND
+      LND_ADDRESS: ${LND_ADDRESS:-lnd:10009}
+      LND_CERT_FILE: /lnd/tls.cert
+      LND_MACAROON_FILE: ${LND_MACAROON_FILE:-/lnd/data/chain/bitcoin/mainnet/admin.macaroon}
+      SETUP_CODE: ${SETUP_CODE:?Set SETUP_CODE in .env}
+    volumes:
+      - ${ALBYHUB_DATA_DIR:-./data}:/data
+      - ${LND_DATA_DIR:?Set LND_DATA_DIR in .env}:/lnd:ro
+    networks:
+      - bitcoin
+
+networks:
+  bitcoin:
+    external: true
+    name: ${BITCOIN_DOCKER_NETWORK:-bitcoin}
