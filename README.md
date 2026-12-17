@@ -10,7 +10,7 @@ Alby Hub application.
 Alby Hub is developed and published by GetAlby:
 [github.com/getAlby/hub](https://github.com/getAlby/hub). The deployment
 configuration and documentation in this repository are Copyright (c) 2026
-Sven Hotzkow and MIT-licensed under `LICENSE`. The upstream image and
+Sven Hotzkow and licensed under the PolyForm Noncommercial License 1.0.0 in `LICENSE`. The upstream image and
 application retain their own copyright and license; see GetAlby's project for
 those terms.
 
